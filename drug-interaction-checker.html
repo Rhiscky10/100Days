@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drug Interaction Checker - PharmaFind</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .checker-container {
+      max-width: 600px;
+      margin: 60px auto;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 0 12px rgba(0,0,0,0.1);
+      padding: 20px;
+    }
+    .checker-container h2 {
+      margin-bottom: 20px;
+    }
+    .checker-container input {
+      width: 100%;
+      margin-bottom: 10px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    .checker-container button {
+      width: 100%;
+      padding: 12px;
+      background: #2a9d8f;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+    .result-box {
+      background: #f9f9f9;
+      padding: 15px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+  <div class="checker-container">
+    <h2>💊 Drug Interaction Checker</h2>
+    <input type="text" id="drug1" placeholder="Enter first drug">
+    <input type="text" id="drug2" placeholder="Enter second drug">
+    <button onclick="checkInteractions()">Check Interactions</button>
+    <div class="result-box" id="resultBox"></div>
+  </div>
+
+  <script>
+    const interactions = {
+      "ibuprofen+aspirin": "Taking ibuprofen with aspirin may reduce aspirin’s effectiveness and increase stomach bleeding risk.",
+      "paracetamol+alcohol": "Combining paracetamol with alcohol can increase the risk of liver damage.",
+      "amoxicillin+allopurinol": "This combination may increase the risk of skin rash.",
+      "warfarin+garlic": "Garlic may enhance the blood-thinning effect of warfarin, increasing bleeding risk.",
+      "artemether+loperamide": "Using loperamide with artemether-lumefantrine can increase the risk of irregular heart rhythms.",
+      "ciprofloxacin+theophylline": "Ciprofloxacin may increase the levels and effects of theophylline, leading to toxicity.",
+      "ibuprofen+diclofenac": "Both are NSAIDs. Using together increases the risk of stomach ulcers and kidney issues.",
+      "coartem+quinine": "Both treat malaria, but using them together can cause serious side effects like QT prolongation.",
+      "metronidazole+alcohol": "This combination may cause nausea, vomiting, and rapid heartbeat. Avoid alcohol while taking metronidazole.",
+      "amlodipine+viagra": "Both lower blood pressure. Using together may cause fainting or dizziness."
+    };
+
+    function normalize(str) {
+      return str.trim().toLowerCase();
+    }
+
+    function checkInteractions() {
+      const d1 = normalize(document.getElementById('drug1').value);
+      const d2 = normalize(document.getElementById('drug2').value);
+      const resultBox = document.getElementById('resultBox');
+
+      if (!d1 || !d2) {
+        resultBox.innerHTML = '⚠️ Please enter two drug names.';
+        return;
+      }
+
+      const key1 = `${d1}+${d2}`;
+      const key2 = `${d2}+${d1}`;
+
+      if (interactions[key1]) {
+        resultBox.innerHTML = `⚠️ <strong>Interaction found:</strong> ${interactions[key1]}`;
+      } else if (interactions[key2]) {
+        resultBox.innerHTML = `⚠️ <strong>Interaction found:</strong> ${interactions[key2]}`;
+      } else {
+        resultBox.innerHTML = '✅ No known interactions found in our current list.';
+      }
+    }
+  </script>
+</body>
+</html>

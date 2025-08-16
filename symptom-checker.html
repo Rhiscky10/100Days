@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Symptom Checker – PharmaFind</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .chat-container {
+      max-width: 600px;
+      margin: 60px auto;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 0 12px rgba(0,0,0,0.1);
+      padding: 20px;
+    }
+
+    .chat-box {
+      height: 400px;
+      overflow-y: auto;
+      border: 1px solid #ddd;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      background: #fafafa;
+    }
+
+    .chat-bubble {
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 10px;
+      max-width: 80%;
+    }
+
+    .user { background: #d1f7d6; text-align: right; margin-left: auto; }
+    .bot { background: #e2e2e2; text-align: left; margin-right: auto; }
+
+    .chat-input {
+      display: flex;
+      gap: 10px;
+    }
+
+    .chat-input input {
+      flex: 1;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    .chat-input button {
+      padding: 10px 15px;
+      background: #2a9d8f;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+    <h2>🧠 AI Symptom Checker</h2>
+    <div class="chat-box" id="chatBox"></div>
+    <div class="chat-input">
+      <input type="text" id="userInput" placeholder="Describe your symptoms...">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script>
+    function sendMessage() {
+      const input = document.getElementById("userInput");
+      const chatBox = document.getElementById("chatBox");
+      const message = input.value.trim();
+      if (!message) return;
+
+      // Add user message
+      chatBox.innerHTML += `<div class='chat-bubble user'>${message}</div>`;
+      input.value = "";
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      // AI logic response
+      setTimeout(() => {
+        const reply = getAIResponse(message);
+        chatBox.innerHTML += `<div class='chat-bubble bot'>${reply}</div>`;
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }, 500);
+    }
+
+    function getAIResponse(msg) {
+      const lowerMsg = msg.toLowerCase();
+      if (lowerMsg.includes("fever") || lowerMsg.includes("headache")) {
+        return "You may have a viral infection. Consider taking paracetamol and stay hydrated. Visit a pharmacy if symptoms persist.";
+      } else if (lowerMsg.includes("cough") || lowerMsg.includes("sore throat")) {
+        return "Sounds like a cold or flu. Lozenges, cough syrups, or decongestants might help. Please consult a pharmacist.";
+      } else if (lowerMsg.includes("stomach") || lowerMsg.includes("diarrhea")) {
+        return "Try to stay hydrated. Oral rehydration salts (ORS) and light meals are recommended. Avoid dairy and fatty foods.";
+      } else if (lowerMsg.includes("rash") || lowerMsg.includes("itching")) {
+        return "You might be having an allergic reaction. Consider antihistamines or hydrocortisone cream. Visit a pharmacy for help.";
+      } else {
+        return "I'm not sure. It’s best to visit a pharmacy or see a health professional for an accurate diagnosis.";
+      }
+    }
+  </script>
+</body>
+</html>

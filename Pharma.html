@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>PharmaFind - Home</title>
+  <link rel="stylesheet" href="Pharma.css" />
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  
+</head>
+<body>
+  <script src="firebaseConfig.js"></script>
+  <script>
+    firebase.auth().onAuthStateChanged(user => {
+      if (!user) {
+        window.location.href = "login.html";
+      }
+    });
+  </script>
+
+  <header>
+    <h1>PharmaFind</h1>
+    <button onclick="logout()">Logout</button>
+  </header>
+
+  <main>
+    <input type="text" id="locationInput" placeholder="Enter your location">
+    <button onclick="getLocation()">Use GPS</button>
+    <div id="map"></div>
+  </main>
+
+  <script src="app.js"></script>
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDPPdKpLX_TVBfkVBPobW-4I7tqKwDofVc&callback=initMap" async defer></script>
+  <script>
+    let map;
+    function initMap() {
+      map = new google.maps.Map(document.getElementById("map"), {
+        center: { lat: 5.6037, lng: -0.1870 },
+        zoom: 12
+      });
+    }
+
+    function getLocation() {
+      navigator.geolocation.getCurrentPosition(pos => {
+        const loc = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+        map.setCenter(loc);
+        new google.maps.Marker({ position: loc, map, title: "You" });
+      });
+    }
+  </script>
+</body>
+</html>
+ 

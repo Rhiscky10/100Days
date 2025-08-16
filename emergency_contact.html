@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emergency Contact - PharmaFind</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <style>
+    body {
+      transition: background-color 0.5s, color 0.5s;
+    }
+    .fade-in {
+      animation: fadeIn 0.8s ease-in;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .dark-mode {
+      background-color: #1a1a1a;
+      color: #f0f0f0;
+    }
+    .dark-mode input, .dark-mode button {
+      background-color: #333;
+      color: white;
+      border: 1px solid #555;
+    }
+    .dark-toggle {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      background: #2a9d8f;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+    .dropdown {
+      margin-top: 10px;
+      padding: 10px;
+      background: #2a9d8f;
+      color: white;
+      border-radius: 6px;
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: all 0.5s ease;
+    }
+    .dropdown.show {
+      opacity: 1;
+      max-height: 100px;
+    }
+    .auth-container {
+  max-width: 450px;
+  margin: 60px auto;
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.auth-container h2 {
+  margin-bottom: 20px;
+  color: #2a9d8f;
+}
+
+.auth-container input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+
+.auth-container button {
+  padding: 12px;
+  width: 100%;
+  background: #2a9d8f;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 10px;
+  font-size: 16px;
+}
+
+.auth-container hr {
+  margin: 30px 0;
+  border: none;
+  border-top: 1px solid #ddd;
+}
+
+#status {
+  margin-top: 15px;
+  font-size: 14px;
+  color: #555;
+}
+
+  </style>
+</head>
+<body class="fade-in">
+  <button class="dark-toggle" onclick="toggleDarkMode()">🌙 Toggle Dark Mode</button>
+  <div class="auth-container">
+    <h2>🚨 Set Emergency Contact</h2>
+    <input type="text" id="contactName" placeholder="Contact Name" />
+    <input type="email" id="contactEmail" placeholder="Contact Email" />
+    <input type="text" id="contactPhone" placeholder="Contact Phone Number" />
+    <button onclick="saveEmergencyContact()">Save Contact</button>
+    <hr />
+    <button onclick="triggerHelp()">🚨 Request Help</button>
+    <p id="status"></p>
+    <div id="dropdownMessage" class="dropdown">We'll get to you shortly 🚑</div>
+  </div>
+
+  <script src="firebaseConfig.js"></script>
+  <script>
+    const db = firebase.firestore();
+
+    firebase.auth().onAuthStateChanged(user => {
+      if (!user) {
+        window.location.href = "http://127.0.0.1:5500/symptom-checker.html";
+      }
+    });
+
+    function saveEmergencyContact() {
+      const user = firebase.auth().currentUser;
+      if (!user) return;
+
+      const name = document.getElementById("contactName").value;
+      const email = document.getElementById("contactEmail").value;
+      const phone = document.getElementById("contactPhone").value;
+
+      if (!name || !email || !phone) {
+        document.getElementById("status").innerText = "⚠️ Please fill in all fields above.";
+        hideDropdown();
+        return;
+      }
+
+      db.collection("emergencyContacts").doc(user.uid).set({
+        name,
+        email,
+        phone
+      }).then(() => {
+        document.getElementById("status").innerText = "✅ Emergency contact saved successfully.";
+        hideDropdown();
+      }).catch(error => {
+        document.getElementById("status").innerText = `❌ Error: ${error.message}`;
+        hideDropdown();
+      });
+    }
+
+    function triggerHelp() {
+      const user = firebase.auth().currentUser;
+      if (!user) return;
+
+      db.collection("emergencyContacts").doc(user.uid).get().then(doc => {
+        if (doc.exists) {
+          const data = doc.data();
+          document.getElementById("status").innerText = `🚨 Help triggered. Contact ${data.name} will be notified (simulated).`;
+          showDropdown();
+        } else {
+          document.getElementById("status").innerText = "⚠️ No emergency contact found. Please set one first.";
+          hideDropdown();
+        }
+      });
+    }
+
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark-mode");
+    }
+
+    function showDropdown() {
+      const dropdown = document.getElementById("dropdownMessage");
+      dropdown.classList.add("show");
+      setTimeout(() => dropdown.classList.remove("show"), 5000);
+    }
+
+    function hideDropdown() {
+      document.getElementById("dropdownMessage").classList.remove("show");
+    }
+  </script>
+</body>
+</html>

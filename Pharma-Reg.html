@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register Pharmacy | PharmaFind</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Register Your Pharmacy</h1>
+    <form id="pharmacyForm">
+      <input type="text" id="pharmacyName" placeholder="Pharmacy Name" required />
+      <input type="text" id="location" placeholder="Location / Address" required />
+      <input type="tel" id="contactNumber" placeholder="Contact Number" required />
+      <input type="email" id="email" placeholder="Email Address" required />
+      <button type="submit">Submit</button>
+    </form>
+    <p id="regSuccess" class="success" style="display:none;">Pharmacy registered successfully!</p>
+  </div>
+
+  <script type="module">
+    import { db } from './firebase.js';
+    import { collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const form = document.getElementById("pharmacyForm");
+    const msg = document.getElementById("regSuccess");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("pharmacyName").value.trim();
+      const location = document.getElementById("location").value.trim();
+      const contact = document.getElementById("contactNumber").value.trim();
+      const email = document.getElementById("email").value.trim();
+
+      try {
+        await addDoc(collection(db, "pharmacies"), {
+          name,
+          location,
+          contact,
+          email,
+          createdAt: serverTimestamp()
+        });
+        form.reset();
+        msg.style.display = "block";
+      } catch (err) {
+        console.error("Registration failed", err);
+        alert("Error registering pharmacy.");
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rhiscky - Your Trusted Online Marketplace</title>
+    <link rel="stylesheet" href="jum2.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="top-bar">
+            <div class="container">
+                <div class="top-bar-content">
+                    <span>Free delivery on orders over ₵200</span>
+                    <div class="top-links">
+                        <span>Help Center</span>
+                        <span>Track My Order</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="main-header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo-nav">
+                        <h1 class="logo" onclick="showPage('home')">Rhiscky</h1>
+                        <nav class="main-nav">
+                            <a href="#" onclick="filterByCategory('Electronics')">Electronics</a>
+                            <a href="#" onclick="filterByCategory('Fashion')">Fashion</a>
+                            <a href="#" onclick="filterByCategory('Home & Kitchen')">Home & Kitchen</a>
+                            <a href="#" onclick="filterByCategory('Beauty & Health')">Beauty & Health</a>
+                            <a href="#" onclick="filterByCategory('Sports')">Sports</a>
+                            <a href="#" onclick="filterByCategory('Books')">Books</a>
+                        </nav>
+                    </div>
+                    
+                    <div class="search-bar">
+                        <input type="text" id="searchInput" placeholder="Search for products...">
+                        <button onclick="searchProducts()"><i class="fas fa-search"></i></button>
+                    </div>
+                    
+                    <div class="header-actions">
+                        <button class="account-btn">
+                            <i class="fas fa-user"></i>
+                            <span>Account</span>
+                        </button>
+                        <button class="cart-btn" onclick="showPage('cart')">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>Cart</span>
+                            <span class="cart-count" id="cartCount">0</span>
+                        </button>
+                        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="mobile-search">
+                    <input type="text" placeholder="Search for products...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                
+                <div class="mobile-menu" id="mobileMenu">
+                    <a href="#" onclick="filterByCategory('Electronics')">Electronics</a>
+                    <a href="#" onclick="filterByCategory('Fashion')">Fashion</a>
+                    <a href="#" onclick="filterByCategory('Home & Kitchen')">Home & Kitchen</a>
+                    <a href="#" onclick="filterByCategory('Beauty & Health')">Beauty & Health</a>
+                    <a href="#" onclick="filterByCategory('Sports')">Sports</a>
+                    <a href="#" onclick="filterByCategory('Books')">Books</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <div id="homePage" class="page active">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="container">
+                    <div class="hero-content">
+                        <h1>Shop Everything You Need</h1>
+                        <p>Discover amazing products with fast delivery across Accra. Quality guaranteed!</p>
+                        <button class="cta-btn">
+                            Start Shopping
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Categories -->
+            <section class="categories">
+                <div class="container">
+                    <h2>Shop by Category</h2>
+                    <div class="category-grid" id="categoryGrid">
+                        <!-- Categories will be populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Products -->
+            <section class="featured-products">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Featured Products</h2>
+                        <button class="view-all-btn">
+                            View All
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    <div class="products-grid" id="productsGrid">
+                        <!-- Products will be populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features -->
+            <section class="features">
+                <div class="container">
+                    <div class="features-grid">
+                        <div class="feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-truck"></i>
+                            </div>
+                            <h3>Fast Delivery</h3>
+                            <p>Delivery within Accra in 2 weeks</p>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h3>Secure Shopping</h3>
+                            <p>Your payment information is safe</p>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-headphones"></i>
+                            </div>
+                            <h3>24/7 Support</h3>
+                            <p>Get help whenever you need it</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Newsletter -->
+            <section class="newsletter">
+                <div class="container">
+                    <h2>Stay Updated</h2>
+                    <p>Get the latest deals and offers delivered to your inbox</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Enter your email">
+                        <button>Subscribe</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Product Page -->
+        <div id="productPage" class="page">
+            <div class="container">
+                <button class="back-btn" onclick="showPage('home')">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Shopping
+                </button>
+                <div id="productDetails">
+                    <!-- Product details will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Cart Page -->
+        <div id="cartPage" class="page">
+            <div class="container">
+                <button class="back-btn" onclick="showPage('home')">
+                    <i class="fas fa-arrow-left"></i>
+                    Continue Shopping
+                </button>
+                <div id="cartContent">
+                    <!-- Cart content will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Checkout Page -->
+        <div id="checkoutPage" class="page">
+            <div class="container">
+                <button class="back-btn" onclick="showPage('cart')">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Cart
+                </button>
+                <div id="checkoutContent">
+                    <!-- Checkout content will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Page -->
+        <div id="successPage" class="page">
+            <div class="container">
+                <div id="successContent">
+                    <!-- Success content will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Rhiscky</h3>
+                    <p>Your trusted online marketplace for quality products across Ghana.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Return Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="#">Electronics</a></li>
+                        <li><a href="#">Fashion</a></li>
+                        <li><a href="#">Home & Kitchen</a></li>
+                        <li><a href="#">Beauty & Health</a></li>
+                        <li><a href="#">Sports</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Accra, Ghana</li>
+                        <li><i class="fas fa-phone"></i> +233 54 607 7868</li>
+                        <li><i class="fas fa-envelope"></i> rhis.cky10@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 rhiscky. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="jum2.js"></script>
+</body>
+</html>

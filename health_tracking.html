@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Health Tracker - PharmaFind</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background-color: #f4f4f4;
+      color: #333;
+    }
+    .tracker-container {
+      max-width: 500px;
+      margin: auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    .tracker-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .tracker-container input, .tracker-container textarea, .tracker-container button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    .tracker-container button {
+      background-color: #2a9d8f;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+    }
+    #trackStatus {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="tracker-container">
+    <h2>📊 Health Tracking</h2>
+    <input type="text" id="medication" placeholder="Medication Taken" />
+    <input type="text" id="vitals" placeholder="Vital Signs (e.g., BP, Temp, HR)" />
+    <textarea id="symptoms" rows="3" placeholder="Describe any symptoms..."></textarea>
+    <button onclick="logHealthData()">Log Entry</button>
+    <p id="trackStatus"></p>
+  </div>
+
+  <script src="firebaseConfig.js"></script>
+  <script>
+    const db = firebase.firestore();
+
+    firebase.auth().onAuthStateChanged(user => {
+      if (!user) window.location.href = "http://127.0.0.1:5500/Pharma.html";
+    });
+
+    function logHealthData() {
+      const user = firebase.auth().currentUser;
+      if (!user) return;
+
+      const medication = document.getElementById("medication").value.trim();
+      const vitals = document.getElementById("vitals").value.trim();
+      const symptoms = document.getElementById("symptoms").value.trim();
+
+      if (!medication || !vitals || !symptoms) {
+        document.getElementById("trackStatus").innerText = "⚠️ Please fill in all fields.";
+        return;
+      }
+
+      db.collection("healthTracking").add({
+        userId: user.uid,
+        medication,
+        vitals,
+        symptoms,
+        timestamp: firebase.firestore.FieldValue.serverTimestamp()
+      })
+      .then(() => {
+        document.getElementById("trackStatus").innerText = "✅ Health data logged successfully.";
+        document.getElementById("medication").value = "";
+        document.getElementById("vitals").value = "";
+        document.getElementById("symptoms").value = "";
+      })
+      .catch(error => {
+        document.getElementById("trackStatus").innerText = `❌ Error: ${error.message}`;
+      });
+    }
+  </script>
+</body>
+</html>

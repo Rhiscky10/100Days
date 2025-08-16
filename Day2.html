@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tip Calculator</title>
+  <link rel="stylesheet" href="Day2.css" />
+</head>
+<body>
+  <div class="toggle-container">
+    <label class="switch">
+      <input type="checkbox" id="darkModeToggle" />
+      <span class="slider round"></span>
+    </label>
+    <span class="toggle-label">Dark Mode</span>
+  </div>
+
+  <div class="container">
+    <h1>Tip Calculator</h1>
+
+    <input type="number" id="billAmount" placeholder="Enter bill amount" />
+
+    <select id="currency">
+      <option value="$">$</option>
+      <option value="¢">¢</option>
+      <option value="€">€</option>
+      <option value="£">£</option>
+    </select>
+
+    <select id="tipPercentage">
+      <option value="0.1">10%</option>
+      <option value="0.15">15%</option>
+      <option value="0.2">20%</option>
+      <option value="0.25">25%</option>
+    </select>
+
+    <button onclick="calculateTip()">Calculate</button>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script src="Day2.js"></script>
+</body>
+</html>
